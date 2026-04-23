@@ -3,4 +3,6 @@
 
 #include "waveform.h"
 
+WaveformSample *load_data(const char *filename, int *count);
+
 #endif
