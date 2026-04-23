@@ -15,23 +15,19 @@ int main() {
 
     printf("Loaded %d samples from file.\n\n", count);
 
-    printf("First 5 samples:\n");
-    for (int i = 0; i < 5; i++) {
-        printf("Row %d: t=%.4f  A=%.2f  B=%.2f  C=%.2f\n",
-               i, samples[i].timestamp,
-               samples[i].phase_A_voltage,
-               samples[i].phase_B_voltage,
-               samples[i].phase_C_voltage);
+    char *phase_names[] = {"Phase A", "Phase B", "Phase C"};
+
+    for (int p = 0; p < 3; p++) {
+        double rms = compute_rms(samples, count, p);
+        double dc = compute_dc_offset(samples, count, p);
+
+        printf("%s:\n", phase_names[p]);
+        printf("  RMS Voltage: %.2f V\n", rms);
+        printf("  DC Offset:   %.4f V\n", dc);
+        printf("\n");
     }
 
-    printf("\nLast sample:\n");
-    printf("Row %d: t=%.4f  A=%.2f  B=%.2f  C=%.2f\n",
-           count - 1, samples[count - 1].timestamp,
-           samples[count - 1].phase_A_voltage,
-           samples[count - 1].phase_B_voltage,
-           samples[count - 1].phase_C_voltage);
-
     free(samples);
-    printf("\nMemory freed. Program finished.\n");
+    printf("Memory freed. Program finished.\n");
     return 0;
 }

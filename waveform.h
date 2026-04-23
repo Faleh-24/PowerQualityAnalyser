@@ -12,4 +12,7 @@ typedef struct {
     double thd_percent;
 } WaveformSample;
 
+double compute_rms(WaveformSample *samples, int count, int phase);
+double compute_dc_offset(WaveformSample *samples, int count, int phase);
+
 #endif
