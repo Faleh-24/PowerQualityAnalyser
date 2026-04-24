@@ -19,8 +19,35 @@ double compute_rms(WaveformSample *samples, int count, int phase) {
 double compute_dc_offset(WaveformSample *samples, int count, int phase) {
     double sum = 0.0;
     for (int i = 0; i < count; i++) {
-        double v = get_voltage((samples + i), phase);
+        double v = get_voltage(samples + i, phase);
         sum = sum + v;
     }
     return sum / count;
+}
+
+double compute_peak_to_peak(WaveformSample *samples, int count, int phase) {
+    double max_val = get_voltage(samples, phase);
+    double min_val = get_voltage(samples, phase);
+
+    for (int i = 1; i < count; i++) {
+        double v = get_voltage(samples + i, phase);
+        if (v > max_val) {
+            max_val = v;
+        }
+        if (v < min_val) {
+            min_val = v;
+        }
+    }
+    return max_val - min_val;
+}
+
+int detect_clipping(WaveformSample *samples, int count, int phase, double threshold) {
+    int clipped = 0;
+    for (int i = 0; i < count; i++) {
+        double v = get_voltage(samples + i, phase);
+        if (fabs(v) >= threshold) {
+            clipped++;
+        }
+    }
+    return clipped;
 }
