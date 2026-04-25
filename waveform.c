@@ -51,3 +51,12 @@ int detect_clipping(WaveformSample *samples, int count, int phase, double thresh
     }
     return clipped;
 }
+
+int check_compliance(double rms, double nominal, double tolerance) {
+    double lower = nominal - (nominal * tolerance / 100.0);
+    double upper = nominal + (nominal * tolerance / 100.0);
+    if (rms >= lower && rms <= upper) {
+        return 1;
+    }
+    return 0;
+}
