@@ -7,17 +7,29 @@
 #define NOMINAL_VOLTAGE 230.0
 #define TOLERANCE_PERCENT 10.0
 
-int main() {
+int main(int argc, char *argv[]) {
     printf("=== Power Quality Waveform Analyser ===\n\n");
 
+    if (argc < 2) {
+        printf("Usage: %s <csv_filename>\n", argv[0]);
+        printf("Example: %s power_quality_log.csv\n", argv[0]);
+        return 1;
+    }
+
     int count = 0;
-    WaveformSample *samples = load_data("power_quality_log.csv", &count);
+    WaveformSample *samples = load_data(argv[1], &count);
 
     if (samples == NULL) {
         return 1;
     }
 
-    printf("Loaded %d samples from file.\n\n", count);
+    if (count == 0) {
+        printf("Error: file is empty or has no data rows\n");
+        free(samples);
+        return 1;
+    }
+
+    printf("Loaded %d samples from %s\n\n", count, argv[1]);
 
     char *phase_names[] = {"Phase A", "Phase B", "Phase C"};
     int total_clipped = 0;
