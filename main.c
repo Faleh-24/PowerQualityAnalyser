@@ -41,26 +41,9 @@ int main() {
 
     printf("Total clipped samples (all phases): %d\n\n", total_clipped);
 
-    double freq_min = samples[0].frequency;
-    double freq_max = samples[0].frequency;
-    double pf_min = samples[0].power_factor;
-    double pf_max = samples[0].power_factor;
-    double thd_min = samples[0].thd_percent;
-    double thd_max = samples[0].thd_percent;
-
-    for (int i = 1; i < count; i++) {
-        if (samples[i].frequency < freq_min) freq_min = samples[i].frequency;
-        if (samples[i].frequency > freq_max) freq_max = samples[i].frequency;
-        if (samples[i].power_factor < pf_min) pf_min = samples[i].power_factor;
-        if (samples[i].power_factor > pf_max) pf_max = samples[i].power_factor;
-        if (samples[i].thd_percent < thd_min) thd_min = samples[i].thd_percent;
-        if (samples[i].thd_percent > thd_max) thd_max = samples[i].thd_percent;
+    if (write_results("results.txt", samples, count)) {
+        printf("Results written to results.txt\n");
     }
-
-    printf("Summary Statistics:\n");
-    printf("  Frequency range:     %.3f Hz to %.3f Hz\n", freq_min, freq_max);
-    printf("  Power factor range:  %.3f to %.3f\n", pf_min, pf_max);
-    printf("  THD range:           %.2f%% to %.2f%%\n", thd_min, thd_max);
 
     free(samples);
     printf("\nMemory freed. Program finished.\n");
