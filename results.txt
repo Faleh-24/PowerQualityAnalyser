@@ -1,0 +1,36 @@
+========================================
+  Power Quality Analysis Report
+========================================
+Total samples analysed: 1000
+
+--- Phase A ---
+  RMS Voltage:     229.81 V
+  DC Offset:       -0.0000 V
+  Peak-to-Peak:    650.00 V
+  Clipped samples: 20
+  Compliance:      COMPLIANT
+
+--- Phase B ---
+  RMS Voltage:     229.81 V
+  DC Offset:       0.0000 V
+  Peak-to-Peak:    649.86 V
+  Clipped samples: 20
+  Compliance:      COMPLIANT
+
+--- Phase C ---
+  RMS Voltage:     229.81 V
+  DC Offset:       -0.0000 V
+  Peak-to-Peak:    649.86 V
+  Clipped samples: 20
+  Compliance:      COMPLIANT
+
+Total clipped samples (all phases): 60
+
+--- Summary Statistics ---
+  Frequency range:     50.000 Hz to 50.048 Hz
+  Power factor range:  0.950 to 0.962
+  THD range:           2.00% to 2.18%
+
+========================================
+  End of Report
+========================================
